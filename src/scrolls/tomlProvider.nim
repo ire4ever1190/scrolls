@@ -22,12 +22,14 @@ proc newTomlProvider*(data: TomlValueRef): TomlProvider =
 proc newTomlProvider*(stream: Stream): TomlProvider =
   ## Returns a new TOML provider that reads TOML from
   ## a stream
-  TomlProvider(data: stream.parseStream())
+  {.gcsafe.}:
+    TomlProvider(data: stream.parseStream())
 
 proc newTomlProvider*(file: Path): TomlProvider =
   ## Returns a new TOML provider that has read the data
   ## from a file
-  TomlProvider(data: parseFile($file))
+  {.gcsafe.}:
+    TomlProvider(data: parseFile($file))
 
 proc parseValue(value: TomlValueRef, kind: ConfigValueKind): ConfigValue =
   ## Parses a string into a `ConfigValue` using our rules
