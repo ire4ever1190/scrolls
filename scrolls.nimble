@@ -1,6 +1,6 @@
 # Package
 
-version = "0.3.2"
+version = "0.3.3"
 author = "Jake Leahy"
 description = "Config reader package inspired by swift's configuration library"
 license = "MIT"
